@@ -1,0 +1,40 @@
+namespace: bimal
+
+labels:
+  app: userprofile
+
+name: usernode-js
+
+replicaCount: 2
+
+image:
+  repository: saiteja2502/userprofileretail
+  tag: latest
+
+containerPort: 3130
+
+service:
+  type: LoadBalancer
+  port: 3130
+  targetPort: 3130
+
+config:
+  MONGODB_URI: "mongodb://mongodb:27017/myDatabase"
+  EMAIL_USER: "chagantyteja2502@gmail.com"
+  PORT: "3130"
+
+secret:
+  SESSION_SECRET: "1234"
+  EMAIL_PASS: "yxoq bjuk rdnt alzp"
+
+  namespace: bimal
+
+mongodb:
+  labels:
+    app: mongodb
+  replicaCount: 1
+  image:
+    repository: mongo
+    tag: latest
+  containerPort: 27017
+  database: myDatabase

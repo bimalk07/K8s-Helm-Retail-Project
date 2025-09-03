@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  namespace: {{ .Values.namespace }}
+data:
+  MONGODB_URI: "{{ .Values.config.MONGODB_URI }}"
+  EMAIL_USER: "{{ .Values.config.EMAIL_USER }}"
+  PORT: "{{ .Values.config.PORT }}"
