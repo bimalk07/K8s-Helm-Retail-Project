@@ -27,8 +27,6 @@ secret:
   SESSION_SECRET: "1234"
   EMAIL_PASS: "yxoq bjuk rdnt alzp"
 
-  namespace: bimal
-
 mongodb:
   labels:
     app: mongodb
